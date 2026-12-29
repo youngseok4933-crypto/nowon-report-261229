@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:title" content="노원구 1층 상가 월세 후보 10곳">
-<meta property="og:description" content="2026-12-29 네이버 부동산 기준 · 1층, 전용 10평 이상, 보증금 3,000만 이하, 월세 120만 이하">
+<meta property="og:title" content="노원구 1층 상가 월세 후보">
+<meta property="og:description" content="2026-12-29 네이버 부동산 기준 · 노원구 추천 10곳 + 노원역~중계역 구간 8곳">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>노원구 1층 상가 월세 후보 (2026-12-29)</title>
 <style>/* required styles */
@@ -725,7 +725,8 @@ tbody tr:hover{background:var(--hover)}
 tbody tr.on{background:var(--hover);box-shadow:inset 3px 0 0 var(--sel)}
 tbody tr:last-child td{border-bottom:0}
 .rk{display:inline-flex;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--top);color:#111}
-.rk.ex{background:var(--extra)}.rk.rf{background:var(--ref)}
+.rk.ex{background:var(--extra)}.rk.rf{background:var(--ref)}.rk.jg{background:#34d399;width:auto;min-width:22px;padding:0 6px;border-radius:11px}
+.chip.on{background:var(--hover);color:var(--fg);border-color:transparent}
 .sub{color:var(--muted);font-size:12px}
 .barcell{min-width:150px}
 .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line);margin-top:5px}
@@ -735,7 +736,7 @@ ul.notes li{background:var(--card);border-radius:10px;padding:11px 14px;font-siz
 ul.notes li b{font-weight:650}
 .foot{color:var(--faint);font-size:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
 .pin{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 12px/1 system-ui,sans-serif;color:#111;border:2px solid #111;box-shadow:0 1px 4px rgba(0,0,0,.45)}
-.pin.top{background:#fbbf24}.pin.extra{background:#38bdf8}.pin.ref{background:#a78bfa}
+.pin.top{background:#fbbf24}.pin.extra{background:#38bdf8}.pin.ref{background:#a78bfa}.pin.jg{background:#34d399;font-size:11px}
 .pin.on{background:#f472b6;transform:scale(1.25)}
 .leaflet-container{font:inherit}
 @media print{html{--bg:#fff;--fg:#111;--muted:#444;--faint:#666;--line:#ccc;--card:#f5f5f5;--hover:#eee}.btn,.maptools{display:none}}
@@ -745,8 +746,8 @@ ul.notes li b{font-weight:650}
 <div class="wrap">
   <div class="top">
     <div>
-      <h1>노원구 1층 상가 월세 후보 10곳</h1>
-      <p class="lead">2026-12-29 네이버 부동산 광고 기준 · 조건: 상가 월세, 1층, 전용 10평 이상, 보증금 3,000만 원 이하, 월세 120만 원 이하 · 배달 음식점 기준으로 추림</p>
+      <h1>노원구 1층 상가 월세 후보</h1>
+      <p class="lead">2026-12-29 11시 네이버 부동산 광고 기준 · 조건: 상가 월세, 1층, 전용 10평 이상, 보증금 3,000만 원 이하, 월세 120만 원 이하 · 배달 음식점 기준으로 추림 · 노원역~중계역 구간 8곳 추가</p>
     </div>
     <button class="btn" id="theme">밝게 보기</button>
   </div>
@@ -756,24 +757,36 @@ ul.notes li b{font-weight:650}
     <div class="card"><div class="k">같은 자리끼리 묶으면</div><div class="v">189곳</div><div class="d">상계 88 · 공릉 49 · 월계 29 · 중계 20 · 하계 3</div></div>
     <div class="card"><div class="k">음식점 가능 표기</div><div class="v">80여 곳</div><div class="d">광고에 음식점 불가라고 적힌 자리는 제외</div></div>
     <div class="card"><div class="k">추천 10곳 월세</div><div class="v">45만 ~ 120만</div><div class="d">보증금 1,000만 ~ 3,000만 원</div></div>
+    <div class="card"><div class="k">노원역~중계역 구간</div><div class="v">8곳</div><div class="d">조건을 넓혀 본 1층 28곳 중 음식점 가능한 자리</div></div>
   </div>
 
   <h2>지도</h2>
   <p class="h2sub">번호를 누르면 오른쪽에 그 자리의 조건이 나옵니다.</p>
   <div class="mapgrid">
     <div>
-      <div class="maptools"><button class="btn" id="fitall">전체 보기</button><span id="mapsrc"></span></div>
+      <div class="maptools"><button class="btn chip on" data-g="all">전체</button><button class="btn chip" data-g="main">노원구 추천</button><button class="btn chip" data-g="jg">노원역~중계역 구간</button><button class="btn" id="fitall">지도 맞추기</button><span id="mapsrc"></span></div>
       <div id="map"></div>
-      <div class="legend"><span><i style="background:#fbbf24"></i>추천 1~10위</span><span><i style="background:#38bdf8"></i>아깝게 빠진 곳 (A~C)</span><span><i style="background:#a78bfa"></i>기존 검토 자리 (R)</span><span><i style="background:#f472b6"></i>선택한 곳</span></div>
+      <div class="legend"><span><i style="background:#fbbf24"></i>추천 1~10위</span><span><i style="background:#38bdf8"></i>아깝게 빠진 곳 (A~C)</span><span><i style="background:#a78bfa"></i>기존 검토 자리 (R)</span><span><i style="background:#34d399"></i>노원역~중계역 구간 (J1~J8)</span><span><i style="background:#f472b6"></i>선택한 곳</span></div>
     </div>
     <div class="panel" id="panel"></div>
   </div>
 
-  <h2>후보 목록</h2>
+  <h2>노원역~중계역 구간 후보 8곳</h2>
+  <p class="h2sub">이 구간은 아파트 단지 상가가 많아 조건에 맞는 1층이 드뭅니다. 보증금 5,000만 원 이하, 월세 160만 원 이하, 전용 8평 이상으로 넓혀 본 1층 광고 55건(28곳) 중에서 골랐습니다. 원래 조건에 맞는 곳은 J1, J4, J5입니다.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr class="thead">
+        <th data-k="o">번호</th><th data-k="nm">위치</th><th class="r" data-k="dep">보증금</th><th class="r" data-k="rent">월세</th><th data-k="tot">월세+관리비</th><th class="r" data-k="py">전용</th><th data-k="right">권리금</th><th class="r" data-k="sd">지하철 도보</th><th data-k="state">현재 상태</th>
+      </tr></thead>
+      <tbody id="tbodyJ"></tbody>
+    </table>
+  </div>
+
+  <h2>노원구 전체 후보 목록</h2>
   <p class="h2sub">줄을 누르면 지도가 그 자리로 이동합니다. 제목 칸을 누르면 그 기준으로 정렬됩니다. 막대는 월세(진한 색)와 관리비(옅은 색)를 더한 월 고정비입니다.</p>
   <div class="tblwrap">
     <table>
-      <thead><tr id="thead">
+      <thead><tr class="thead">
         <th data-k="o">순위</th><th data-k="nm">위치</th><th class="r" data-k="dep">보증금</th><th class="r" data-k="rent">월세</th><th data-k="tot">월세+관리비</th><th class="r" data-k="py">전용</th><th data-k="right">권리금</th><th class="r" data-k="sd">지하철 도보</th><th data-k="state">현재 상태</th>
       </tr></thead>
       <tbody id="tbody"></tbody>
@@ -788,6 +801,9 @@ ul.notes li b{font-weight:650}
     <li><b>6위 공릉동 745</b> 광고 가격은 1,500/80인데 다른 중개사 설명에는 보증금 1,000만 원으로 적혀 있습니다. 권리금도 "없음"과 "약간 있음"으로 갈립니다.</li>
     <li><b>8위 월계동 411-53</b> 광고 한 건의 제목에 월 130으로 적혀 있습니다. 실제 월세가 100인지 확인이 필요합니다.</li>
     <li><b>관리비 미표기</b> 2위, 3위는 관리비가 광고에 없습니다. 부가세 별도 여부도 함께 물어봐야 합니다.</li>
+    <li><b>J1 상계동 767-5, 9위 상계동 169-9</b> 광고 확인일이 11/30입니다. 아직 남아 있는지부터 물어봐야 합니다.</li>
+    <li><b>J5 상계동 730-2</b> 건축물 용도가 제1종 근린생활시설로 적혀 있습니다. 일반음식점 허가가 되는지 확인이 필요합니다.</li>
+    <li><b>J7 중계동 512</b> 광고마다 "성업 중"과 "공실"로 다르게 적혀 있습니다.</li>
     <li><b>가스·전기·덕트</b> 화구를 많이 쓰는 업종은 가스 용량과 배기가 중요합니다. 도시가스 용량, 전기 증설 여부, 덕트 위치는 광고로 확인되지 않은 곳이 많습니다.</li>
   </ul>
 
@@ -1077,14 +1093,16 @@ ul.notes li b{font-weight:650}
 }));
 </script>
 <script>
-var D = [{"id":"p0","o":1,"label":"1","kind":"top","nm":"공릉동 395-16","arts":["2669336248","2667685494"],"pyTxt":"약 10평","right":"소액 (협의)","fee":0,"feeTxt":"없음 (광고 표기)","feeShort":"관리비 없음","state":"습식 주방, 배수·조리 설비, 별도 창고, 주차 가능","st":"공릉역(7호선) 도보 169m, 3분","stShort":"공릉역","sd":169,"brokers":[["삼화","02-972-3000"],["퍼스트","02-977-8941"]],"note":"","dep":1000,"rent":60,"py":10,"lat":37.625728,"lon":127.074388,"sub":"공릉 권역 · 공릉역 169m","bld":"1991년 사용승인, 1층 / 지상 3층 건물","cf":"2026-12-21"},{"id":"p1","o":2,"label":"2","kind":"top","nm":"공릉동 380-33","arts":["2669269047","2665031232"],"pyTxt":"12~14평","right":"약간 (협의)","fee":null,"feeTxt":"광고에 없음","feeShort":"관리비 미표기","state":"현 배달전문점 영업 중, 전기 증설, 도시가스, 외부 화장실","st":"공릉역(7호선) 도보 289m, 5분","stShort":"공릉역","sd":289,"brokers":[["중앙","02-972-3600"],["평화","02-933-8949"]],"note":"면적이 광고마다 12평과 14평으로 다릅니다.","dep":1500,"rent":90,"py":14,"lat":37.625592,"lon":127.070595,"sub":"공릉 권역 · 공릉역 289m","bld":"1994년 사용승인, 1층 / 지상 3층 건물","cf":"2026-12-21"},{"id":"p2","o":3,"label":"3","kind":"top","nm":"상계동 389-655","arts":["2669260215"],"pyTxt":"10.6평","right":"0 표기","fee":null,"feeTxt":"광고에 없음","feeShort":"관리비 미표기","state":"현 분식집, 기존 집기 무상 사용 또는 양도 협의, 8m 도로변","st":"상계역(4호선) 도보 404m, 6분","stShort":"상계역","sd":404,"brokers":[["노원","02-930-3930"]],"note":"상계중앙시장 사거리.","dep":1000,"rent":45,"py":10.6,"lat":37.660115,"lon":127.070577,"sub":"상계 권역 · 상계역 404m","bld":"1992년 사용승인, 1층 / 지상 3층 건물","cf":"2026-12-21"},{"id":"p3","o":4,"label":"4","kind":"top","nm":"상계동 1283","arts":["2670678297","2668687182"],"pyTxt":"10.6평","right":"문의","fee":15,"feeTxt":"15만 (서울부동산) / 30만 (롯데)","feeShort":"관리비 15만","state":"현 배달전문점, 급매, 전기·수도 별도","st":"노원역(4·7호선) 도보 616m, 11분","stShort":"노원역","sd":616,"brokers":[["서울","02-936-4989"],["롯데","02-931-0113"]],"note":"롯데는 같은 자리를 1,500/77, 관리비 30만으로 올렸습니다.","dep":1500,"rent":70,"py":10.6,"lat":37.660373,"lon":127.065875,"sub":"상계 권역 · 노원역 616m","bld":"1999년 사용승인, 1층 / 지상 20층 건물","cf":"2026-12-28"},{"id":"p4","o":5,"label":"5","kind":"top","nm":"중계동 94-4","arts":["2668214530"],"pyTxt":"10평","right":"0 표기","fee":3,"feeTxt":"3만","feeShort":"관리비 3만","state":"현 치킨/패스트푸드, 광고 문구 \"분식, 배달업, 시설 특\"","st":"네이버에 도보권 지하철역 표시 없음","stShort":"","sd":null,"brokers":[["다준","02-938-8070"]],"note":"광고에 상세 설명이 없어 시설 상태는 전화로 확인해야 합니다.","dep":1500,"rent":50,"py":10,"lat":37.651013,"lon":127.082106,"sub":"중계 권역 · 지하철 도보권 아님","bld":"1997년 사용승인, 1층 / 지상 3층 건물","cf":"2026-12-15"},{"id":"p5","o":6,"label":"6","kind":"top","nm":"공릉동 745","arts":["2669895880","2669192555"],"pyTxt":"15.9평","right":"광고마다 \"없음\" / \"약간\"","fee":14,"feeTxt":"14만~15만","feeShort":"관리비 14만","state":"배달전문점 가능, 452세대 아파트 단지 상가, 즉시 입주 협의","st":"공릉역(7호선) 도보 557m, 10분","stShort":"공릉역","sd":557,"brokers":[["황금","02-948-8989"]],"note":"동신아파트 102동 상가(과기대 앞). 다른 광고 설명에는 보증금이 1,000만 원으로 적혀 있습니다.","dep":1500,"rent":80,"py":15.9,"lat":37.628086,"lon":127.076842,"sub":"공릉 권역 · 공릉역 557m","bld":"1999년 사용승인, 1층 / 지상 19층 건물","cf":"2026-12-23"},{"id":"p6","o":7,"label":"7","kind":"top","nm":"월계동 267-3","arts":["2669098059"],"pyTxt":"20평","right":"무권리","fee":0,"feeTxt":"0 표기","feeShort":"관리비 0 표기","state":"광고 문구 \"무권리 음식점, 배달업 강추\", 빌라·주택 배후","st":"월계역(1호선) 도보 48m, 1분","stShort":"월계역","sd":48,"brokers":[["임광","02-935-4989"]],"note":"같은 건물에 23.4평 현 식당 자리(3,000/110, 권리금 협의)도 광고에 있습니다.","dep":3000,"rent":110,"py":20,"lat":37.633966,"lon":127.058153,"sub":"월계 권역 · 월계역 48m","bld":"1991년 사용승인, 1층 / 지상 3층 건물","cf":"2026-12-19"},{"id":"p7","o":8,"label":"8","kind":"top","nm":"월계동 411-53","arts":["2667969494"],"pyTxt":"15.9평","right":"무권리","fee":8,"feeTxt":"약 8만, 주차 월 3만 별도","feeShort":"관리비 약 8만","state":"현 식당/음식점, 남녀 구분 화장실, 대로변 코너 인근","st":"광운대역(1호선·경춘선) 도보 58m, 2분","stShort":"광운대역","sd":58,"brokers":[["OK","02-2252-8944"]],"note":"광고 한 건의 제목에 월 130으로 적혀 있어 실제 월세 확인이 필요합니다. 부가세 별도.","dep":2000,"rent":100,"py":15.9,"lat":37.622878,"lon":127.061204,"sub":"월계 권역 · 광운대역 58m","bld":"1992년 사용승인, 1층 / 지상 5층 건물","cf":"2026-12-14"},{"id":"p8","o":9,"label":"9","kind":"top","nm":"상계동 169-9","arts":["2664760345"],"pyTxt":"19.8평","right":"전액 포기","fee":0,"feeTxt":"없음 (광고 표기)","feeShort":"관리비 없음","state":"현 족발집, 기존 음식점 시설 활용 가능, 도로변 교차로","st":"상계역(4호선) 도보 344m, 6분","stShort":"상계역","sd":344,"brokers":[["노원","02-930-3930"]],"note":"광고 확인일이 11/30이라 아직 남아 있는지 먼저 확인하세요.","dep":1000,"rent":118,"py":19.8,"lat":37.661638,"lon":127.072013,"sub":"상계 권역 · 상계역 344m","bld":"1981년 사용승인, 1층 / 지상 3층 건물","cf":"2026-11-30"},{"id":"p9","o":10,"label":"10","kind":"top","nm":"공릉동 737","arts":["2666234522"],"pyTxt":"20.3평","right":"있음 (금액 미표기)","fee":11,"feeTxt":"11만","feeShort":"관리비 11만","state":"현 일반음식점(10년 이상 영업), 습식 주방, 단지 상가","st":"공릉역(7호선) 도보 990m, 17분","stShort":"공릉역","sd":990,"brokers":[["알찬","010-2434-4139"]],"note":"원자력병원 인근. 광고 문구에 \"보양식 및 배달업종에 최적\"이라고 적혀 있습니다.","dep":2000,"rent":120,"py":20.3,"lat":37.626938,"lon":127.081947,"sub":"공릉 권역 · 공릉역 990m","bld":"1995년 사용승인, 1층 / 지상 3층 건물","cf":"2026-12-05"},{"id":"p10","o":11,"label":"A","kind":"extra","nm":"상계동 1100-23","arts":["2670083770"],"pyTxt":"11평","right":"무권리","fee":10,"feeTxt":"10만","feeShort":"관리비 10만","state":"주방시설(가스·수도), 시스템에어컨, 폴딩도어, 뒷창고","st":"수락산역(7호선) 도보 463m, 8분","stShort":"수락산역","sd":463,"brokers":[["호박","02-952-8844"]],"note":"","dep":1500,"rent":100,"py":11,"lat":37.67499,"lon":127.052092,"sub":"상계 권역 · 수락산역 463m","bld":"1997년 사용승인, 1층 / 지상 4층 건물","cf":"2026-12-24"},{"id":"p11","o":12,"label":"B","kind":"extra","nm":"상계동 138-51","arts":["2664795515"],"pyTxt":"10.3평","right":"무권리","fee":null,"feeTxt":"광고에 없음","feeShort":"관리비 미표기","state":"현 공실, 배달전문점·사무실·공방 추천","st":"상계역(4호선) 도보 537m, 9분","stShort":"상계역","sd":537,"brokers":[["제일","02-933-6660"]],"note":"광고 확인일이 11/30입니다.","dep":1000,"rent":60,"py":10.3,"lat":37.664658,"lon":127.073354,"sub":"상계 권역 · 상계역 537m","bld":"1990년 사용승인, 1층 / 지상 4층 건물","cf":"2026-11-30"},{"id":"p12","o":13,"label":"C","kind":"extra","nm":"월계동 276-21","arts":["2666850825"],"pyTxt":"10평","right":"무권리","fee":null,"feeTxt":"광고에 없음","feeShort":"관리비 미표기","state":"현 분식, 빠른 입주 가능","st":"월계역(1호선) 도보 133m, 3분","stShort":"월계역","sd":133,"brokers":[["신영사","02-994-2556"]],"note":"1976년 사용승인 건물입니다.","dep":1000,"rent":90,"py":10,"lat":37.630985,"lon":127.058542,"sub":"월계 권역 · 월계역 133m","bld":"1976년 사용승인, 1층 / 지상 1층 건물","cf":"2026-12-09"},{"id":"p13","o":14,"label":"R","kind":"ref","nm":"상계동 401-7","arts":["2669968157","2666439259"],"pyTxt":"10평","right":"\"무권리 찬스\" (12/24 광고)","fee":null,"feeTxt":"광고에 없음","feeShort":"관리비 미표기","state":"음식 포장·배달 내부 시설, 외부 화장실","st":"노원역(4·7호선) 도보 390m, 6분","stShort":"노원역","sd":390,"brokers":[["햇빛","02-937-6161"]],"note":"12/24에 \"무권리 찬스, 배달시설, 급임대\" 광고가 새로 붙었습니다.","dep":1000,"rent":90,"py":10,"lat":37.65872,"lon":127.064731,"sub":"상계 권역 · 노원역 390m","bld":"2001년 사용승인, 1층 / 지상 3층 건물","cf":"2026-12-24"}];
+var D = [{"id":"p0","o":1,"label":"1","kind":"top","nm":"공릉동 395-16","arts":["2669336248","2667685494"],"pyTxt":"약 10평","right":"소액 (협의)","fee":0,"feeTxt":"없음 (광고 표기)","feeShort":"관리비 없음","state":"습식 주방, 배수·조리 설비, 별도 창고, 주차 가능","st":"공릉역(7호선) 도보 169m, 3분","stShort":"공릉역","sd":169,"brokers":[["삼화","02-972-3000"],["퍼스트","02-977-8941"]],"note":"","dep":1000,"rent":60,"py":10,"lat":37.625728,"lon":127.074388,"sub":"공릉 권역 · 공릉역 169m","bld":"1991년 사용승인, 1층 / 지상 3층 건물","cf":"2026-12-21"},{"id":"p1","o":2,"label":"2","kind":"top","nm":"공릉동 380-33","arts":["2669269047","2665031232"],"pyTxt":"12~14평","right":"약간 (협의)","fee":null,"feeTxt":"광고에 없음","feeShort":"관리비 미표기","state":"현 배달전문점 영업 중, 전기 증설, 도시가스, 외부 화장실","st":"공릉역(7호선) 도보 289m, 5분","stShort":"공릉역","sd":289,"brokers":[["중앙","02-972-3600"],["평화","02-933-8949"]],"note":"면적이 광고마다 12평과 14평으로 다릅니다.","dep":1500,"rent":90,"py":14,"lat":37.625592,"lon":127.070595,"sub":"공릉 권역 · 공릉역 289m","bld":"1994년 사용승인, 1층 / 지상 3층 건물","cf":"2026-12-21"},{"id":"p2","o":3,"label":"3","kind":"top","nm":"상계동 389-655","arts":["2669260215"],"pyTxt":"10.6평","right":"0 표기","fee":null,"feeTxt":"광고에 없음","feeShort":"관리비 미표기","state":"현 분식집, 기존 집기 무상 사용 또는 양도 협의, 8m 도로변","st":"상계역(4호선) 도보 404m, 6분","stShort":"상계역","sd":404,"brokers":[["노원","02-930-3930"]],"note":"상계중앙시장 사거리.","dep":1000,"rent":45,"py":10.6,"lat":37.660115,"lon":127.070577,"sub":"상계 권역 · 상계역 404m","bld":"1992년 사용승인, 1층 / 지상 3층 건물","cf":"2026-12-21"},{"id":"p3","o":4,"label":"4","kind":"top","nm":"상계동 1283","arts":["2670678297","2668687182"],"pyTxt":"10.6평","right":"문의","fee":15,"feeTxt":"15만 (서울부동산) / 30만 (롯데)","feeShort":"관리비 15만","state":"현 배달전문점, 급매, 전기·수도 별도","st":"노원역(4·7호선) 도보 616m, 11분","stShort":"노원역","sd":616,"brokers":[["서울","02-936-4989"],["롯데","02-931-0113"]],"note":"롯데는 같은 자리를 1,500/77, 관리비 30만으로 올렸습니다.","dep":1500,"rent":70,"py":10.6,"lat":37.660373,"lon":127.065875,"sub":"상계 권역 · 노원역 616m","bld":"1999년 사용승인, 1층 / 지상 20층 건물","cf":"2026-12-28"},{"id":"p4","o":5,"label":"5","kind":"top","nm":"중계동 94-4","arts":["2668214530"],"pyTxt":"10평","right":"0 표기","fee":3,"feeTxt":"3만","feeShort":"관리비 3만","state":"현 치킨/패스트푸드, 광고 문구 \"분식, 배달업, 시설 특\"","st":"네이버에 도보권 지하철역 표시 없음","stShort":"","sd":null,"brokers":[["다준","02-938-8070"]],"note":"광고에 상세 설명이 없어 시설 상태는 전화로 확인해야 합니다.","dep":1500,"rent":50,"py":10,"lat":37.651013,"lon":127.082106,"sub":"중계 권역 · 지하철 도보권 아님","bld":"1997년 사용승인, 1층 / 지상 3층 건물","cf":"2026-12-15"},{"id":"p5","o":6,"label":"6","kind":"top","nm":"공릉동 745","arts":["2669895880","2669192555"],"pyTxt":"15.9평","right":"광고마다 \"없음\" / \"약간\"","fee":14,"feeTxt":"14만~15만","feeShort":"관리비 14만","state":"배달전문점 가능, 452세대 아파트 단지 상가, 즉시 입주 협의","st":"공릉역(7호선) 도보 557m, 10분","stShort":"공릉역","sd":557,"brokers":[["황금","02-948-8989"]],"note":"동신아파트 102동 상가(과기대 앞). 다른 광고 설명에는 보증금이 1,000만 원으로 적혀 있습니다.","dep":1500,"rent":80,"py":15.9,"lat":37.628086,"lon":127.076842,"sub":"공릉 권역 · 공릉역 557m","bld":"1999년 사용승인, 1층 / 지상 19층 건물","cf":"2026-12-23"},{"id":"p6","o":7,"label":"7","kind":"top","nm":"월계동 267-3","arts":["2669098059"],"pyTxt":"20평","right":"무권리","fee":0,"feeTxt":"0 표기","feeShort":"관리비 0 표기","state":"광고 문구 \"무권리 음식점, 배달업 강추\", 빌라·주택 배후","st":"월계역(1호선) 도보 48m, 1분","stShort":"월계역","sd":48,"brokers":[["임광","02-935-4989"]],"note":"같은 건물에 23.4평 현 식당 자리(3,000/110, 권리금 협의)도 광고에 있습니다.","dep":3000,"rent":110,"py":20,"lat":37.633966,"lon":127.058153,"sub":"월계 권역 · 월계역 48m","bld":"1991년 사용승인, 1층 / 지상 3층 건물","cf":"2026-12-19"},{"id":"p7","o":8,"label":"8","kind":"top","nm":"월계동 411-53","arts":["2667969494"],"pyTxt":"15.9평","right":"무권리","fee":8,"feeTxt":"약 8만, 주차 월 3만 별도","feeShort":"관리비 약 8만","state":"현 식당/음식점, 남녀 구분 화장실, 대로변 코너 인근","st":"광운대역(1호선·경춘선) 도보 58m, 2분","stShort":"광운대역","sd":58,"brokers":[["OK","02-2252-8944"]],"note":"광고 한 건의 제목에 월 130으로 적혀 있어 실제 월세 확인이 필요합니다. 부가세 별도.","dep":2000,"rent":100,"py":15.9,"lat":37.622878,"lon":127.061204,"sub":"월계 권역 · 광운대역 58m","bld":"1992년 사용승인, 1층 / 지상 5층 건물","cf":"2026-12-14"},{"id":"p8","o":9,"label":"9","kind":"top","nm":"상계동 169-9","arts":["2664760345"],"pyTxt":"19.8평","right":"전액 포기","fee":0,"feeTxt":"없음 (광고 표기)","feeShort":"관리비 없음","state":"현 족발집, 기존 음식점 시설 활용 가능, 도로변 교차로","st":"상계역(4호선) 도보 344m, 6분","stShort":"상계역","sd":344,"brokers":[["노원","02-930-3930"]],"note":"광고 확인일이 11/30이라 아직 남아 있는지 먼저 확인하세요.","dep":1000,"rent":118,"py":19.8,"lat":37.661638,"lon":127.072013,"sub":"상계 권역 · 상계역 344m","bld":"1981년 사용승인, 1층 / 지상 3층 건물","cf":"2026-11-30"},{"id":"p9","o":10,"label":"10","kind":"top","nm":"공릉동 737","arts":["2666234522"],"pyTxt":"20.3평","right":"있음 (금액 미표기)","fee":11,"feeTxt":"11만","feeShort":"관리비 11만","state":"현 일반음식점(10년 이상 영업), 습식 주방, 단지 상가","st":"공릉역(7호선) 도보 990m, 17분","stShort":"공릉역","sd":990,"brokers":[["알찬","010-2434-4139"]],"note":"원자력병원 인근. 광고 문구에 \"보양식 및 배달업종에 최적\"이라고 적혀 있습니다.","dep":2000,"rent":120,"py":20.3,"lat":37.626938,"lon":127.081947,"sub":"공릉 권역 · 공릉역 990m","bld":"1995년 사용승인, 1층 / 지상 3층 건물","cf":"2026-12-05"},{"id":"p10","o":11,"label":"A","kind":"extra","nm":"상계동 1100-23","arts":["2670083770"],"pyTxt":"11평","right":"무권리","fee":10,"feeTxt":"10만","feeShort":"관리비 10만","state":"주방시설(가스·수도), 시스템에어컨, 폴딩도어, 뒷창고","st":"수락산역(7호선) 도보 463m, 8분","stShort":"수락산역","sd":463,"brokers":[["호박","02-952-8844"]],"note":"","dep":1500,"rent":100,"py":11,"lat":37.67499,"lon":127.052092,"sub":"상계 권역 · 수락산역 463m","bld":"1997년 사용승인, 1층 / 지상 4층 건물","cf":"2026-12-24"},{"id":"p11","o":12,"label":"B","kind":"extra","nm":"상계동 138-51","arts":["2664795515"],"pyTxt":"10.3평","right":"무권리","fee":null,"feeTxt":"광고에 없음","feeShort":"관리비 미표기","state":"현 공실, 배달전문점·사무실·공방 추천","st":"상계역(4호선) 도보 537m, 9분","stShort":"상계역","sd":537,"brokers":[["제일","02-933-6660"]],"note":"광고 확인일이 11/30입니다.","dep":1000,"rent":60,"py":10.3,"lat":37.664658,"lon":127.073354,"sub":"상계 권역 · 상계역 537m","bld":"1990년 사용승인, 1층 / 지상 4층 건물","cf":"2026-11-30"},{"id":"p12","o":13,"label":"C","kind":"extra","nm":"월계동 276-21","arts":["2666850825"],"pyTxt":"10평","right":"무권리","fee":null,"feeTxt":"광고에 없음","feeShort":"관리비 미표기","state":"현 분식, 빠른 입주 가능","st":"월계역(1호선) 도보 133m, 3분","stShort":"월계역","sd":133,"brokers":[["신영사","02-994-2556"]],"note":"1976년 사용승인 건물입니다.","dep":1000,"rent":90,"py":10,"lat":37.630985,"lon":127.058542,"sub":"월계 권역 · 월계역 133m","bld":"1976년 사용승인, 1층 / 지상 1층 건물","cf":"2026-12-09"},{"id":"p13","o":14,"label":"R","kind":"ref","nm":"상계동 401-7","arts":["2669968157","2666439259"],"pyTxt":"10평","right":"\"무권리 찬스\" (12/24 광고)","fee":null,"feeTxt":"광고에 없음","feeShort":"관리비 미표기","state":"음식 포장·배달 내부 시설, 외부 화장실","st":"노원역(4·7호선) 도보 390m, 6분","stShort":"노원역","sd":390,"brokers":[["햇빛","02-937-6161"]],"note":"12/24에 \"무권리 찬스, 배달시설, 급임대\" 광고가 새로 붙었습니다.","dep":1000,"rent":90,"py":10,"lat":37.65872,"lon":127.064731,"sub":"상계 권역 · 노원역 390m","bld":"2001년 사용승인, 1층 / 지상 3층 건물","cf":"2026-12-24"},{"id":"j0","o":101,"kind":"jg","label":"J1","nm":"상계동 767-5","arts":["2664781970"],"pyTxt":"12.9평","right":"협의","fee":null,"feeTxt":"광고에 없음","feeShort":"관리비 미표기","state":"단지 상가 1층, 광고 문구 \"음식점, 배달업 하기 딱 좋은 자리\", 내부 시설 깔끔","brokers":[["금호","02-930-2600"]],"note":"광고 확인일이 11/30이라 아직 남아 있는지 먼저 확인하세요.","dep":2000,"rent":110,"py":12.9,"lat":37.64676,"lon":127.059552,"st":"중계역(7호선) 도보 552m, 9분","stShort":"중계역","sd":552,"sub":"상계동 · 중계역 552m","bld":"1988년 사용승인, 1층 / 지상 2층 건물","cf":"2026-11-30"},{"id":"j1","o":102,"kind":"jg","label":"J2","nm":"상계동 749-6","arts":["2666370018"],"pyTxt":"9.2평","right":"약간 (협의)","fee":null,"feeTxt":"광고에 없음","feeShort":"관리비 미표기","state":"백병원 메인건물 1층, 먹거리·음식점·횟집·배달 추천, 외부 남녀 화장실","brokers":[["신라","02-938-6644"]],"note":"두 역의 중간쯤입니다. 원래 조건보다 월세가 10만 원 높고 평수가 조금 작습니다.","dep":2000,"rent":130,"py":9.2,"lat":37.649558,"lon":127.062272,"st":"중계역(7호선) 도보 449m, 8분 / 노원역(4·7호선) 도보 915m, 15분","stShort":"중계역","sd":449,"sub":"상계동 · 중계역 449m / 노원역 915m","bld":"1988년 사용승인, 1층 / 지상 6층 건물","cf":"2026-12-07"},{"id":"j2","o":103,"kind":"jg","label":"J3","nm":"상계동 746-5","arts":["2667862646"],"pyTxt":"10.6평","right":"있음 (협의)","fee":null,"feeTxt":"광고에 없음","feeShort":"관리비 미표기","state":"야장 가능, 식당·치킨호프·주점 추천, 외부 화장실","brokers":[["신라","02-938-6644"]],"note":"두 역의 중간쯤입니다. 원래 조건보다 월세가 10만 원 높습니다.","dep":2000,"rent":130,"py":10.6,"lat":37.649908,"lon":127.061319,"st":"중계역(7호선) 도보 543m, 9분 / 노원역(4·7호선) 도보 913m, 16분","stShort":"중계역","sd":543,"sub":"상계동 · 중계역 543m / 노원역 913m","bld":"1988년 사용승인, 1층 / 지상 9층 건물","cf":"2026-12-14"},{"id":"j3","o":104,"kind":"jg","label":"J4","nm":"중계동 503","arts":["2667188916"],"pyTxt":"10평","right":"있음 (협의)","fee":null,"feeTxt":"광고에 없음","feeShort":"관리비 미표기","state":"그린아파트 단지 상가, 광고 문구 \"먹거리 강추\", 외부 남녀 화장실","brokers":[["신라","02-938-6644"]],"note":"같은 상가 대로변 전면 자리(3,000/130, 관리비 약 15만)도 광고에 있습니다.","dep":2000,"rent":120,"py":10,"lat":37.642028,"lon":127.064118,"st":"중계역(7호선) 도보 300m, 5분","stShort":"중계역","sd":300,"sub":"중계동 · 중계역 300m","bld":"1991년 사용승인, 1층 / 지상 4층 건물","cf":"2026-12-10"},{"id":"j4","o":105,"kind":"jg","label":"J5","nm":"상계동 730-2","arts":["2666026560","2670612666"],"pyTxt":"12.5평","right":"무권리","fee":null,"feeTxt":"광고에 없음","feeShort":"관리비 미표기","state":"단지 상가 1층, 광고 문구 \"음식점 가능\"","brokers":[["키움","02-933-8885"]],"note":"건축물 용도가 제1종 근린생활시설로 적혀 있어 일반음식점 허가 여부 확인이 필요합니다. 광고 확인일 12/04. 매물 2는 같은 건물 대로변 8.2평(1,500/60, 관리비 10만)입니다.","dep":3000,"rent":120,"py":12.5,"lat":37.652391,"lon":127.060646,"st":"중계역(7호선) 도보 835m, 13분 / 노원역(4·7호선) 도보 619m, 12분","stShort":"노원역","sd":619,"sub":"상계동 · 중계역 835m / 노원역 619m","bld":"1988년 사용승인, 1층 / 지상 9층 건물","cf":"2026-12-28"},{"id":"j5","o":106,"kind":"jg","label":"J6","nm":"상계동 749-5","arts":["2667854228"],"pyTxt":"15.4평","right":"문의","fee":18,"feeTxt":"18만","feeShort":"관리비 18만","state":"단지 상가 1층, 현 판매점, 음식점 추천","brokers":[["수부동산","02-935-1555"]],"note":"두 역의 중간쯤입니다. 원래 조건보다 월세가 30만 원 높습니다.","dep":2000,"rent":150,"py":15.4,"lat":37.650066,"lon":127.06222,"st":"중계역(7호선) 도보 532m, 9분 / 노원역(4·7호선) 도보 882m, 15분","stShort":"중계역","sd":532,"sub":"상계동 · 중계역 532m / 노원역 882m","bld":"1988년 사용승인, 1층 / 지상 2층 건물","cf":"2026-12-14"},{"id":"j6","o":107,"kind":"jg","label":"J7","nm":"중계동 512","arts":["2670743194","2669309350"],"pyTxt":"약 10평","right":"있음 (조정)","fee":null,"feeTxt":"광고에 없음 (같은 상가 다른 광고는 15만)","feeShort":"관리비 미표기","state":"무지개아파트 상가, 야장 15개 이상 가능, 외부 남녀 화장실","brokers":[["이안","02-956-9907"],["신라","02-938-6644"]],"note":"광고마다 \"성업 중\"과 \"공실\"로 다르게 적혀 있습니다. 원래 조건보다 월세가 30만 원 높습니다.","dep":2000,"rent":150,"py":9.4,"lat":37.642724,"lon":127.066575,"st":"중계역(7호선) 도보 282m, 5분","stShort":"중계역","sd":282,"sub":"중계동 · 중계역 282m","bld":"1991년 사용승인, 1층 / 지상 2층 건물","cf":"2026-12-29"},{"id":"j7","o":108,"kind":"jg","label":"J8","nm":"하계동 287","arts":["2664834309","2670398184"],"pyTxt":"13.9평","right":"2,000만 (광고 표기)","fee":10,"feeTxt":"10만","feeShort":"관리비 10만","state":"현 피자 배달 영업 중, 시설 완비, 주차 가능","brokers":[["씨앤미","02-976-8900"],["퍼스트","02-977-8941"]],"note":"중계역 남쪽이라 두 역 사이 구간은 아닙니다. 보증금이 광고마다 800만과 1,000만으로 다릅니다.","dep":800,"rent":130,"py":13.9,"lat":37.641564,"lon":127.07026,"st":"중계역(7호선) 도보 767m, 13분","stShort":"중계역","sd":767,"sub":"하계동 · 중계역 767m","bld":"1994년 사용승인, 1층 / 지상 3층 건물","cf":"2026-12-26"}];
 var byId = {}; D.forEach(function(d){ byId[d.id] = d; d.tot = d.rent + (d.fee || 0); });
 var sel = D[0].id, sortK = 'o', sortDir = 1;
 var maxTot = Math.max.apply(null, D.map(function(d){ return d.tot; }));
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function won(v){ return v.toLocaleString('ko-KR') + '만'; }
-function kindCls(d){ return d.kind === 'top' ? '' : (d.kind === 'extra' ? ' ex' : ' rf'); }
-function kindName(d){ return d.kind === 'top' ? '추천 ' + d.label + '위' : (d.kind === 'extra' ? '아깝게 빠진 곳' : '기존 검토 자리'); }
+var grp = 'all';
+function inGrp(d){ return grp === 'all' || (grp === 'jg' ? d.kind === 'jg' : d.kind !== 'jg'); }
+function kindCls(d){ return d.kind === 'top' ? '' : (d.kind === 'extra' ? ' ex' : (d.kind === 'jg' ? ' jg' : ' rf')); }
+function kindName(d){ return d.kind === 'top' ? '추천 ' + d.label + '위' : (d.kind === 'extra' ? '아깝게 빠진 곳' : (d.kind === 'jg' ? '노원역~중계역 구간' : '기존 검토 자리')); }
 
 function panel(){
   var d = byId[sel], h = '';
@@ -1107,7 +1125,11 @@ function panel(){
 }
 
 function drawTable(){
-  var rows = D.slice().sort(function(a, b){
+  document.getElementById('tbody').innerHTML = rowsHtml(D.filter(function(d){ return d.kind !== 'jg'; }));
+  document.getElementById('tbodyJ').innerHTML = rowsHtml(D.filter(function(d){ return d.kind === 'jg'; }));
+}
+function rowsHtml(list){
+  var rows = list.slice().sort(function(a, b){
     var x = a[sortK], y = b[sortK];
     if (x == null) return 1; if (y == null) return -1;
     if (typeof x === 'string') return x.localeCompare(y, 'ko') * sortDir;
@@ -1126,11 +1148,19 @@ function drawTable(){
       + '<td class="r">' + (d.sd ? esc(d.stShort) + ' ' + d.sd + 'm' : '<span class="sub">없음</span>') + '</td>'
       + '<td>' + esc(d.state) + '</td></tr>';
   }).join('');
-  document.getElementById('tbody').innerHTML = h;
+  return h;
 }
 
 var map, marks = {}, usingKakao = true;
 function icon(d){ return L.divIcon({className:'', html:'<div class="pin ' + d.kind + (d.id === sel ? ' on' : '') + '">' + d.label + '</div>', iconSize:[26,26], iconAnchor:[13,13]}); }
+function setGrp(g){
+  grp = g;
+  [].forEach.call(document.querySelectorAll('.chip[data-g]'), function(b){ b.classList.toggle('on', b.dataset.g === g); });
+  if (!inGrp(byId[sel])) { sel = D.filter(inGrp)[0].id; panel(); paintMap(); drawTable(); }
+  if (!map) return;
+  D.forEach(function(d){ var m = marks[d.id]; if (inGrp(d)) { if (!map.hasLayer(m)) m.addTo(map); } else if (map.hasLayer(m)) map.removeLayer(m); });
+  fitAll();
+}
 function buildMap(){
   var opts = {zoomControl:true, attributionControl:true, scrollWheelZoom:true, zoomSnap:0.5}, layer;
   if (usingKakao) {
@@ -1157,14 +1187,17 @@ function buildMap(){
   });
   fitAll();
 }
-function fitAll(){ map.fitBounds(L.latLngBounds(D.map(function(d){ return [d.lat, d.lon]; })).pad(0.08)); }
+function fitAll(){ map.fitBounds(L.latLngBounds(D.filter(inGrp).map(function(d){ return [d.lat, d.lon]; })).pad(0.12)); }
 function paintMap(){ if (!map) return; D.forEach(function(d){ marks[d.id].setIcon(icon(d)); marks[d.id].setZIndexOffset(d.id === sel ? 1000 : (d.kind === 'top' ? 500 : 0)); }); }
 function select(id, move){
-  sel = id; panel(); paintMap(); drawTable();
+  sel = id;
+  if (!inGrp(byId[id])) setGrp('all');
+  panel(); paintMap(); drawTable();
   if (move && map) { var d = byId[id]; map.setView([d.lat, d.lon], usingKakao ? 9 : 16, {animate:true}); }
 }
-document.getElementById('thead').addEventListener('click', function(e){ var th = e.target.closest('th'); if (!th) return; var k = th.dataset.k; if (k === sortK) sortDir = -sortDir; else { sortK = k; sortDir = 1; } drawTable(); });
-document.getElementById('tbody').addEventListener('click', function(e){ var tr = e.target.closest('tr'); if (tr) { select(tr.dataset.id, true); } });
+[].forEach.call(document.querySelectorAll('.thead'), function(el){ el.addEventListener('click', function(e){ var th = e.target.closest('th'); if (!th) return; var k = th.dataset.k; if (k === sortK) sortDir = -sortDir; else { sortK = k; sortDir = 1; } drawTable(); }); });
+['tbody', 'tbodyJ'].forEach(function(id){ document.getElementById(id).addEventListener('click', function(e){ var tr = e.target.closest('tr'); if (tr) { select(tr.dataset.id, true); document.getElementById('map').scrollIntoView({behavior:'smooth', block:'center'}); } }); });
+[].forEach.call(document.querySelectorAll('.chip[data-g]'), function(b){ b.onclick = function(){ setGrp(b.dataset.g); }; });
 document.getElementById('fitall').onclick = function(){ if (map) fitAll(); };
 document.getElementById('theme').onclick = function(){ var l = document.documentElement.classList.toggle('light'); this.textContent = l ? '어둡게 보기' : '밝게 보기'; };
 
